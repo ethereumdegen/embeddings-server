@@ -1,0 +1,22 @@
+[package]
+name = "embeddings-server"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "embeddings-server"
+path = "src/main.rs"
+
+[dependencies]
+actix-web = "4"
+actix-cors = "0.7"
+actix-governor = "0.10"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+env_logger = "0.11"
+log = "0.4"
+dotenvy = "0.15"
+ort = { version = "2.0.0-rc.11", features = ["ndarray"] }
+tokenizers = "0.21"
+ndarray = "0.17"
