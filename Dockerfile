@@ -1,9 +1,13 @@
 # Stage 1: Build the Rust binary
-FROM rust:1.88-slim AS builder
+FROM debian:trixie-slim AS builder
 
 RUN apt-get update && apt-get install -y \
-    pkg-config libssl-dev cmake g++ make git libclang-dev clang \
+    pkg-config libssl-dev cmake g++ make git libclang-dev clang curl \
     && rm -rf /var/lib/apt/lists/*
+
+# Install Rust 1.88
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.88.0
+ENV PATH="/root/.cargo/bin:${PATH}"
 
 WORKDIR /app
 COPY Cargo.toml Cargo.lock* ./
@@ -12,7 +16,7 @@ COPY src/ src/
 RUN cargo build --release
 
 # Stage 2: Runtime
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 RUN apt-get update && apt-get install -y \
     ca-certificates libssl3 curl \
